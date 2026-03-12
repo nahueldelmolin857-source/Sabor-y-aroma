@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Modelo Pro</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #fff8f0; color: #333; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(90deg, #ff6347, #ff8263);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        header h1 { font-size: 3em; margin-bottom: 10px; }
+        header p { font-size: 1.3em; }
+
+        nav { text-align: center; margin: 20px 0; }
+        nav a {
+            text-decoration: none;
+            color: #ff6347;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+        nav a:hover { color: #e5533d; }
+
+        section { padding: 50px 20px; }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            width: 260px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img { width: 100%; height: 160px; object-fit: cover; }
+        .menu-item h3 { margin: 15px 0 5px 0; }
+        .menu-item p { padding: 0 12px 12px 12px; color: #555; }
+        .menu-item span { display: block; font-weight: bold; color: #ff6347; margin-bottom: 12px; }
+
+        .about, .contact {
+            background-color: #ffe5d9;
+            border-radius: 15px;
+            padding: 25px 20px;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+        }
+
+        .contact a {
+            display: inline-block;
+            background-color: #ff6347;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .contact a:hover { background-color: #e5533d; }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .menu { flex-direction: column; align-items: center; }
+        }
+
+        /* Animaciones simples */
+        h2 { text-align: center; margin-bottom: 30px; }
+        section { opacity: 0; transform: translateY(50px); transition: all 0.7s ease; }
+        section.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Restaurante Delicioso</h1>
+    <p>El mejor sabor en tu mesa</p>
+</header>
+
+<nav>
+    <a href="#menu">Menú</a>
+    <a href="#about">Sobre mí</a>
+    <a href="#contact">Contacto</a>
+</nav>
+
+<section id="menu">
+    <h2>Nuestro Menú</h2>
+    <div class="menu">
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=80" alt="Pizza">
+            <h3>Pizza Margherita</h3>
+            <p>Deliciosa pizza con tomate, mozzarella y albahaca fresca.</p>
+            <span>$1200</span>
+        </div>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1603072991042-3ee1961e0896?auto=format&fit=crop&w=400&q=80" alt="Hamburguesa">
+            <h3>Hamburguesa Gourmet</h3>
+            <p>Carne jugosa, queso cheddar, lechuga y pan especial.</p>
+            <span>$1500</span>
+        </div>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1604908177525-8b1fc5db77d4?auto=format&fit=crop&w=400&q=80" alt="Ensalada">
+            <h3>Ensalada Fresca</h3>
+            <p>Mix de verdes, tomates cherry y aderezo casero.</p>
+            <span>$900</span>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <h2>Sobre mí</h2>
+    <p>Hola, soy Pelusa y diseño páginas web profesionales para restaurantes y negocios locales.  
+    Esta página es un ejemplo de mi trabajo, y puedo hacer que tu negocio tenga presencia online, aumente ventas y luzca profesional.</p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contacto</h2>
+    <p>Si querés tu propia página web, escribime por WhatsApp o Gmail:</p>
+    <a href="https://wa.me/5492657787973" target="_blank">💬 WhatsApp</a>
+    <a href="mailto:nahueldelmolin857@gmail.com">✉️ Gmail</a>
+</section>
+
+<footer>
+    &copy; 2026 Restaurante Delicioso | Página modelo creada por Pelusa
+</footer>
+
+<script>
+    // Animación al hacer scroll
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => { observer.observe(section); });
+</script>
+
+</body>
+</html>
